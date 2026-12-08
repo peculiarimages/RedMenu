@@ -9,7 +9,7 @@ track of which input mode you are in. RedMenu colors the menu bar on every displ
 current input source: red for Japanese Hiragana and blue for English, for example. You pick
 the colors.
 
-> Status: early prototype (0.0.1). Not released yet.
+> Version 0.1.0, first preview. Download from [outside.center](https://outside.center/).
 
 ## What it does
 

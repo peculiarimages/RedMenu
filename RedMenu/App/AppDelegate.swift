@@ -16,6 +16,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tint = TintController()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        statusItem.button?.image = Self.menuBarIcon()
+        statusItem.button?.imageScaling = .scaleProportionallyDown
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
@@ -45,27 +47,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else {
             tint.show(nil, mode: settings.hiddenBarMode)
         }
-        statusItem.button?.image = Self.dot(color: settings.enabled ? color : nil)
+        statusItem.button?.appearsDisabled = !settings.enabled
         statusItem.button?.toolTip = "RedMenu: \(current?.name ?? "unknown input source")"
     }
 
-    /// A small round swatch of the current color, or an empty ring when nothing is tinted.
-    private static func dot(color: NSColor?) -> NSImage {
-        let image = NSImage(size: NSSize(width: 16, height: 16), flipped: false) { rect in
-            let circle = NSBezierPath(ovalIn: rect.insetBy(dx: 2.5, dy: 2.5))
-            if let color {
-                color.setFill()
-                circle.fill()
-                NSColor.labelColor.withAlphaComponent(0.35).setStroke()
-            } else {
-                NSColor.labelColor.setStroke()
-            }
-            circle.lineWidth = 1.2
-            circle.stroke()
-            return true
-        }
-        image.isTemplate = (color == nil)
-        return image
+    /// The app icon, small enough for the menu bar.
+    private static func menuBarIcon() -> NSImage {
+        let icon = (NSApp.applicationIconImage.copy() as? NSImage) ?? NSImage()
+        icon.size = NSSize(width: 20, height: 20)
+        return icon
     }
 
     // MARK: Menu
