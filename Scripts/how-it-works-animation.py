@@ -53,7 +53,7 @@ def flash_seq(tint,char,segs,key):
     for k in range(10): add(frame(tint,char,segs,1.0,key=key if k<6 else None),100)
     for k in range(10): add(frame(tint,char,segs,1.0),100)
     for a in (0.75,0.5,0.25): add(frame(tint,char,segs,a),100)
-ja1="温泉で、ニホンザル"; en="was monkeying around with "; ja2="赤いバナナ。"
+ja1="ニホンザル"; en="wasn't monkeying around. "; ja2="チャッピーと格闘してた。"
 add(frame(BLUE,"A",[],0),800)
 flash_seq(RED,"あ",[],"かな  →  Hiragana")
 for i in range(1,len(ja1)+1): add(frame(RED,"あ",[(ja1[:i],True)],0),140)

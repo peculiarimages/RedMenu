@@ -47,6 +47,6 @@ def frame(tint, mode_char, segs, flash, cursor=True, key=None):
         d.rounded_rectangle((kx,ky,kx+tw+28*S,ky+26*S),6*S,fill=(30,30,30,220))
         d.text((W*S/2,ky+13*S),key,font=kf,fill=(255,255,255),anchor="mm")
     return img.convert("RGB")
-ja1="温泉で、ニホンザル"; en="was monkeying around with "; ja2="赤いバナナ。"
+ja1="ニホンザル"; en="wasn't monkeying around. "; ja2="チャッピーと格闘してた。"
 frame(RED,"あ",[(ja1,True),(en,False),(ja2,True)],0).save(sys.argv[2])
 frame(BLUE,"A",[(ja1,True),(en,False)],0).save(sys.argv[3])
