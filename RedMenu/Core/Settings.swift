@@ -37,7 +37,7 @@ final class Settings: ObservableObject {
 
     static let defaultOpacity = 0.35
     /// How long the bar below the menu bar stays after a change.
-    static let flashSeconds: TimeInterval = 3
+    static let flashSeconds: TimeInterval = 2
     /// The bar below the menu bar covers content, so it is strong regardless of the tint strength.
     static let flashOpacity = 0.85
 

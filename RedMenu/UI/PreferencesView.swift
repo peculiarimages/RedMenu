@@ -10,7 +10,7 @@ struct PreferencesView: View {
         Form {
             Section {
                 Toggle("Tint the menu bar", isOn: $settings.enabled)
-                Toggle("Display a colored bar below the menu bar for 3 seconds after an input source change",
+                Toggle("Display a colored bar below the menu bar for 2 seconds after an input source change",
                        isOn: $settings.flashOnChange)
                 Toggle("Launch at login", isOn: launchAtLogin)
                 HStack {
