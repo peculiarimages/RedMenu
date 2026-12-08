@@ -49,21 +49,20 @@ def frame(tint, mode_char, segs, flash, cursor=True, key=None):
     return img.convert("RGB")
 frames=[]; dur=[]
 def add(img,ms): frames.append(img); dur.append(ms)
-en1="The meeting is at 3 PM. "
-# type English
-for i in range(0,len(en1)+1,3): add(frame(BLUE,"A",[(en1[:i],False)],0),70)
-add(frame(BLUE,"A",[(en1,False)],0),600)
-# switch to Japanese
 def flash_seq(tint,char,segs,key):
-    for k in range(10): add(frame(tint,char,segs,1.0,key=key if k<6 else None),100)   # 1 s shown
-    for k in range(10): add(frame(tint,char,segs,1.0,key=None),100)
+    for k in range(10): add(frame(tint,char,segs,1.0,key=key if k<6 else None),100)
+    for k in range(10): add(frame(tint,char,segs,1.0),100)
     for a in (0.75,0.5,0.25): add(frame(tint,char,segs,a),100)
-flash_seq(RED,"あ",[(en1,False)],"かな  →  Hiragana")
-ja1="会議は午後3時です。"
-for i in range(1,len(ja1)+1): add(frame(RED,"あ",[(en1,False),(ja1[:i],True)],0),140)
-add(frame(RED,"あ",[(en1,False),(ja1,True)],0),700)
-flash_seq(BLUE,"A",[(en1,False),(ja1,True)],"英数  →  English")
-add(frame(BLUE,"A",[(en1,False),(ja1,True)],0),1500)
+ja1="温泉で、ニホンザル"; en="was monkeying around with "; ja2="赤いバナナ。"
+add(frame(BLUE,"A",[],0),800)
+flash_seq(RED,"あ",[],"かな  →  Hiragana")
+for i in range(1,len(ja1)+1): add(frame(RED,"あ",[(ja1[:i],True)],0),140)
+flash_seq(BLUE,"A",[(ja1,True)],"英数  →  English")
+for i in range(1,len(en)+1,2): add(frame(BLUE,"A",[(ja1,True),(en[:i],False)],0),70)
+add(frame(BLUE,"A",[(ja1,True),(en,False)],0),300)
+flash_seq(RED,"あ",[(ja1,True),(en,False)],"かな  →  Hiragana")
+for i in range(1,len(ja2)+1): add(frame(RED,"あ",[(ja1,True),(en,False),(ja2[:i],True)],0),160)
+add(frame(RED,"あ",[(ja1,True),(en,False),(ja2,True)],0),2200)
 import os
 out=sys.argv[3]; os.makedirs(out,exist_ok=True)
 with open(os.path.join(out,"list.txt"),"w") as lst:
