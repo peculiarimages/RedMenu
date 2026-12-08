@@ -85,6 +85,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(settings.opacity, Settings.defaultOpacity)
         XCTAssertEqual(settings.hiddenBarMode, .thinLine)
         XCTAssertEqual(settings.placement, .over)
+        XCTAssertTrue(settings.flashOnChange)
         XCTAssertEqual(settings.hex(for: abc), DefaultColors.blue)
 
         settings.setHex("#00FF00", for: abc)
@@ -140,6 +141,19 @@ final class GeometryTests: XCTestCase {
         let frame = TintGeometry.stripFrame(screenFrame: second, visibleFrame: visible, safeAreaTop: 0,
                                             barThickness: 24, fullscreenActive: false, mode: .thinLine)
         XCTAssertEqual(frame, CGRect(x: 1512, y: 2160 - 200 - 24, width: 3840, height: 24))
+    }
+
+    func testFlashBarSitsRightBelowTheMenuBar() {
+        let visible = CGRect(x: 0, y: 0, width: 1512, height: 982 - 37)
+        let frame = TintGeometry.flashFrame(screenFrame: screen, visibleFrame: visible, barThickness: 24,
+                                            fullscreenActive: false)
+        XCTAssertEqual(frame, CGRect(x: 0, y: 982 - 74, width: 1512, height: 37))
+    }
+
+    func testFlashBarAtTopWhenMenuBarHidden() {
+        let frame = TintGeometry.flashFrame(screenFrame: screen, visibleFrame: screen, barThickness: 24,
+                                            fullscreenActive: false)
+        XCTAssertEqual(frame, CGRect(x: 0, y: 982 - 24, width: 1512, height: 24))
     }
 
     func testFullscreenDetection() {

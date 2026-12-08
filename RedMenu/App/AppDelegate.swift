@@ -23,8 +23,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.menu = menu
 
         monitor.onChange = { [weak self] source in
-            self?.current = source
-            self?.apply()
+            guard let self else { return }
+            let changed = source?.id != self.current?.id
+            self.current = source
+            self.apply()
+            if changed { self.flashIfWanted() }
         }
         monitor.onListChange = {
             NotificationCenter.default.post(name: .inputSourceListChanged, object: nil)
@@ -50,6 +53,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         statusItem.button?.appearsDisabled = !settings.enabled
         statusItem.button?.toolTip = "RedMenu: \(current?.name ?? "unknown input source")"
+    }
+
+    /// The bar right below the menu bar for a few seconds after a change, when it is turned on.
+    private func flashIfWanted() {
+        guard settings.enabled, settings.flashOnChange,
+              let hex = current.flatMap({ settings.hex(for: $0) }), let color = NSColor(hex: hex)
+        else {
+            tint.hideFlash()
+            return
+        }
+        tint.flash(color.withAlphaComponent(Settings.flashOpacity), seconds: Settings.flashSeconds)
     }
 
     /// The app icon, small enough for the menu bar.

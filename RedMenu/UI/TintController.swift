@@ -55,6 +55,8 @@ final class TintController {
     private var placement: TintPlacement = .over
     private var fullscreenDisplays: Set<CGDirectDisplayID> = []
     private var timer: Timer?
+    private var flashWindows: [TintWindow] = []
+    private var flashGeneration = 0
 
     init() {
         let nc = NotificationCenter.default
@@ -80,6 +82,42 @@ final class TintController {
         self.mode = mode
         self.placement = placement
         layout(animated: animated)
+    }
+
+    /// Shows a bar of `color` right below the menu bar on every display for `seconds`, then fades
+    /// it out. A newer flash replaces an older one at once.
+    func flash(_ color: NSColor, seconds: TimeInterval) {
+        hideFlash()
+        flashGeneration += 1
+        let generation = flashGeneration
+        for screen in NSScreen.screens {
+            let fullscreen = screen.displayID.map { fullscreenDisplays.contains($0) } ?? false
+            let frame = TintGeometry.flashFrame(screenFrame: screen.frame, visibleFrame: screen.visibleFrame,
+                                                barThickness: NSStatusBar.system.thickness,
+                                                fullscreenActive: fullscreen)
+            let window = TintWindow(frame: frame)
+            window.setFrame(frame, display: false)
+            window.setTint(color, animated: false)
+            window.alphaValue = 1
+            window.orderFrontRegardless()
+            flashWindows.append(window)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in
+            guard let self, self.flashGeneration == generation else { return }
+            let windows = self.flashWindows
+            NSAnimationContext.runAnimationGroup({ context in
+                context.duration = 0.3
+                windows.forEach { $0.animator().alphaValue = 0 }
+            }, completionHandler: { [weak self] in
+                guard let self, self.flashGeneration == generation else { return }
+                self.hideFlash()
+            })
+        }
+    }
+
+    func hideFlash() {
+        flashWindows.forEach { $0.orderOut(nil) }
+        flashWindows.removeAll()
     }
 
     @objc private func screensChanged() { layout(animated: false) }

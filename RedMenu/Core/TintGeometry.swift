@@ -69,6 +69,17 @@ enum TintGeometry {
                       width: screenFrame.width, height: height)
     }
 
+    /// Where the bar that appears briefly after an input source change goes: right below the menu
+    /// bar, as tall as the menu bar. When the menu bar is hidden it goes at the top of the display.
+    static func flashFrame(screenFrame: CGRect, visibleFrame: CGRect, barThickness: CGFloat,
+                           fullscreenActive: Bool) -> CGRect {
+        let menuBar = screenFrame.maxY - visibleFrame.maxY
+        let shown = menuBar > 0.5 && !fullscreenActive
+        let height = shown ? menuBar : max(barThickness, 24)
+        let top = shown ? screenFrame.maxY - menuBar : screenFrame.maxY
+        return CGRect(x: screenFrame.minX, y: top - height, width: screenFrame.width, height: height)
+    }
+
     /// True when one of the windows covers the whole display (a fullscreen app).
     /// Both use Quartz coordinates (origin top left of the main display).
     static func isFullscreen(windowBounds: [CGRect], displayBounds: CGRect) -> Bool {

@@ -15,6 +15,8 @@ the colors.
 
 - Tints the menu bar on every display when you switch input source or input mode (Hiragana,
   Katakana, Romaji, ABC, and so on).
+- Optionally flashes a colored bar right below the menu bar for 3 seconds after each change, so
+  it catches your eye wherever you are looking.
 - Lets you pick a color for each input source, or turn the tint off for a source.
 - Keeps the tint see-through so menu titles stay readable; you set how strong it is.
 - Clicks go straight through the tint, and dropdown menus are not tinted.

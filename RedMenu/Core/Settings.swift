@@ -18,6 +18,8 @@ final class Settings: ObservableObject {
     @Published var placement: TintPlacement {
         didSet { defaults.set(placement.rawValue, forKey: Keys.placement) }
     }
+    /// Also show a colored bar right below the menu bar for a few seconds after each change.
+    @Published var flashOnChange: Bool { didSet { defaults.set(flashOnChange, forKey: Keys.flashOnChange) } }
     /// The user's choices: input source ID -> "#RRGGBB", or "" for no tint.
     /// Sources missing here use `DefaultColors`.
     @Published private(set) var colors: [String: String] {
@@ -30,9 +32,14 @@ final class Settings: ObservableObject {
         static let hiddenBarMode = "hiddenBarMode"
         static let colors = "colors"
         static let placement = "placement"
+        static let flashOnChange = "flashOnChange"
     }
 
     static let defaultOpacity = 0.35
+    /// How long the bar below the menu bar stays after a change.
+    static let flashSeconds: TimeInterval = 3
+    /// The bar below the menu bar covers content, so it is strong regardless of the tint strength.
+    static let flashOpacity = 0.85
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -40,6 +47,7 @@ final class Settings: ObservableObject {
         opacity = defaults.object(forKey: Keys.opacity) as? Double ?? Settings.defaultOpacity
         hiddenBarMode = HiddenBarMode(rawValue: defaults.string(forKey: Keys.hiddenBarMode) ?? "") ?? .thinLine
         placement = TintPlacement(rawValue: defaults.string(forKey: Keys.placement) ?? "") ?? .over
+        flashOnChange = defaults.object(forKey: Keys.flashOnChange) as? Bool ?? true
         colors = defaults.dictionary(forKey: Keys.colors) as? [String: String] ?? [:]
     }
 
