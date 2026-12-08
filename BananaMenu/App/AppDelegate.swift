@@ -52,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             tint.show(nil, mode: settings.hiddenBarMode, placement: settings.placement)
         }
         statusItem.button?.appearsDisabled = !settings.enabled
-        statusItem.button?.toolTip = "RedMenu: \(current?.name ?? "unknown input source")"
+        statusItem.button?.toolTip = "BananaMenu: \(current?.name ?? "unknown input source")"
     }
 
     /// The bar right below the menu bar for a few seconds after a change, when it is turned on.
@@ -97,10 +97,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(prefs)
 
         menu.addItem(.separator())
-        let about = NSMenuItem(title: "About RedMenu", action: #selector(about), keyEquivalent: "")
+        let about = NSMenuItem(title: "About BananaMenu", action: #selector(about), keyEquivalent: "")
         about.target = self
         menu.addItem(about)
-        menu.addItem(NSMenuItem(title: "Quit RedMenu", action: #selector(NSApplication.terminate(_:)),
+        menu.addItem(NSMenuItem(title: "Quit BananaMenu", action: #selector(NSApplication.terminate(_:)),
                                 keyEquivalent: "q"))
     }
 
@@ -119,7 +119,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 get: { [weak self] in self?.launchAtLogin ?? false },
                 set: { [weak self] in self?.launchAtLogin = $0 }))
             let window = NSWindow(contentViewController: NSHostingController(rootView: view))
-            window.title = "RedMenu Settings"
+            window.title = "BananaMenu Settings"
             window.styleMask = [.titled, .closable, .resizable]
             window.isReleasedWhenClosed = false
             window.center()
@@ -137,7 +137,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             do {
                 if newValue { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             } catch {
-                NSLog("RedMenu: launch at login: \(error)")
+                NSLog("BananaMenu: launch at login: \(error)")
             }
         }
     }

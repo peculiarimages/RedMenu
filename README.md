@@ -1,11 +1,11 @@
-<img src="docs/images/icon.png" width="128" alt="RedMenu icon">
+<img src="docs/images/icon.png" width="128" alt="BananaMenu icon">
 
-# RedMenu
+# BananaMenu
 
-**See your input mode at a glance: RedMenu tints the macOS menu bar by input source.**
+**See your input mode at a glance: BananaMenu tints the macOS menu bar by input source.**
 
 On big and multiple displays, and when one sentence mixes Japanese and English, it is easy to lose
-track of which input mode you are in. RedMenu colors the menu bar on every display to match the
+track of which input mode you are in. BananaMenu colors the menu bar on every display to match the
 current input source: red for Japanese Hiragana and blue for English, for example. You pick
 the colors.
 
@@ -28,7 +28,7 @@ Default colors: red for Hiragana and orange for Katakana (Apple Japanese IM, Goo
 
 ## How it works
 
-RedMenu listens for macOS's input source change notification (Text Input Sources) and puts a
+BananaMenu listens for macOS's input source change notification (Text Input Sources) and puts a
 borderless, click-through, translucent window over each display's menu bar. macOS has no way to
 recolor the real menu bar, so the tint sits on top of it.
 
@@ -38,8 +38,8 @@ Requires macOS 13 or later, Xcode and [XcodeGen](https://github.com/yonaskolb/Xc
 
 ```sh
 xcodegen generate
-xcodebuild -project RedMenu.xcodeproj -scheme RedMenu -destination 'platform=macOS' test
-xcodebuild -project RedMenu.xcodeproj -scheme RedMenu -configuration Release build
+xcodebuild -project BananaMenu.xcodeproj -scheme BananaMenu -destination 'platform=macOS' test
+xcodebuild -project BananaMenu.xcodeproj -scheme BananaMenu -configuration Release build
 ```
 
 ## License
