@@ -66,10 +66,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tint.flash(color.withAlphaComponent(Settings.flashOpacity), seconds: Settings.flashSeconds)
     }
 
-    /// The app icon, small enough for the menu bar.
+    /// The red three-banana mark for the menu bar (Assets: MenuBarIcon), or the app icon if missing.
     private static func menuBarIcon() -> NSImage {
-        let icon = (NSApp.applicationIconImage.copy() as? NSImage) ?? NSImage()
-        icon.size = NSSize(width: 20, height: 20)
+        let icon = (NSImage(named: "MenuBarIcon")?.copy() as? NSImage)
+            ?? (NSApp.applicationIconImage.copy() as? NSImage) ?? NSImage()
+        icon.size = NSSize(width: 18, height: 18)
         return icon
     }
 
