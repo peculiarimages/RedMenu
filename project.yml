@@ -1,0 +1,50 @@
+name: RedMenu
+options:
+  bundleIdPrefix: center.outside
+  deploymentTarget:
+    macOS: "13.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    CODE_SIGN_IDENTITY: "-"        # ad-hoc for local builds; releases are signed separately
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+targets:
+  RedMenu:
+    type: application
+    platform: macOS
+    sources: [RedMenu]
+    info:
+      path: RedMenu/Info.plist
+      properties:
+        CFBundleName: RedMenu
+        CFBundleDisplayName: RedMenu
+        CFBundleShortVersionString: "0.0.1"
+        CFBundleVersion: "1"
+        LSUIElement: true            # menu bar utility, no Dock icon
+        LSMinimumSystemVersion: "13.0"
+        NSHumanReadableCopyright: "Copyright (c) 2026 peculiarimages. MIT License."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: center.outside.RedMenu
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+  RedMenuTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [RedMenuTests]
+    dependencies:
+      - target: RedMenu
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: center.outside.RedMenuTests
+schemes:
+  RedMenu:
+    build:
+      targets:
+        RedMenu: all
+        RedMenuTests: [test]
+    test:
+      targets: [RedMenuTests]

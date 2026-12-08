@@ -1,0 +1,45 @@
+# RedMenu
+
+**See your input mode at a glance: RedMenu tints the macOS menu bar by input source.**
+
+On big and multiple displays, and when one sentence mixes Japanese and English, it is easy to lose
+track of which input mode you are in. RedMenu colors the menu bar on every display to match the
+current input source: red for Japanese Hiragana and blue for English, for example. You pick
+the colors.
+
+> Status: early prototype (0.0.1). Not released yet.
+
+## What it does
+
+- Tints the menu bar on every display when you switch input source or input mode (Hiragana,
+  Katakana, Romaji, ABC, and so on).
+- Lets you pick a color for each input source, or turn the tint off for a source.
+- Keeps the tint see-through so menu titles stay readable; you set how strong it is.
+- Clicks go straight through the tint, and dropdown menus are not tinted.
+- When the menu bar is hidden (a fullscreen app, or an auto-hiding menu bar), it shows a thin line,
+  a full strip, or nothing; you choose which.
+- Needs no permissions: no Accessibility, no Screen Recording.
+
+Default colors: red for Hiragana (Apple Japanese IM, Google Japanese Input, AquaSKK, macSKK) and
+blue for English keyboard layouts and the Roman/英数 modes of Japanese IMEs. Other sources start
+untinted.
+
+## How it works
+
+RedMenu listens for macOS's input source change notification (Text Input Sources) and puts a
+borderless, click-through, translucent window over each display's menu bar. macOS has no way to
+recolor the real menu bar, so the tint sits on top of it.
+
+## Building
+
+Requires macOS 13 or later, Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```sh
+xcodegen generate
+xcodebuild -project RedMenu.xcodeproj -scheme RedMenu -destination 'platform=macOS' test
+xcodebuild -project RedMenu.xcodeproj -scheme RedMenu -configuration Release build
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
