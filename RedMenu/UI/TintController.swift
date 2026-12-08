@@ -30,6 +30,10 @@ final class TintWindow: NSWindow {
         }
     }
 
+    /// AppKit moves windows below the menu bar's level down out of its way; the tint must stay
+    /// exactly where it is put.
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
+
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
 
@@ -108,9 +112,9 @@ final class TintController {
                 keep.insert(display)
                 let window = windows[display] ?? TintWindow(frame: frame)
                 windows[display] = window
-                if window.frame != frame { window.setFrame(frame, display: true) }
                 let level = TintWindow.level(for: placement)
                 if window.level != level { window.level = level }
+                if window.frame != frame { window.setFrame(frame, display: true) }
                 window.setTint(color, animated: animated)
                 window.orderFrontRegardless()
             }
