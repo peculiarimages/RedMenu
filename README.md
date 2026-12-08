@@ -4,7 +4,7 @@
 
 **See your input mode at a glance: RedMenu tints the macOS menu bar by input source.**
 
-> RedMenu was made entirely by Claude, Anthropic's AI. It's shared as is, simply to save you a couple of hours of prompting to build the same thing yourself.
+> It's made completely by Claude. I'm sharing it here so you can just download it instead of spending a couple of hours prompting to build it yourself. ;)
 
 On big and multiple displays, and when one sentence mixes Japanese and English, it is easy to lose
 track of which input mode you are in. RedMenu colors the menu bar on every display to match the
