@@ -6,8 +6,9 @@
 
 > It's made completely by Claude. I'm sharing it here so you can just download it instead of spending a couple of hours prompting to build it yourself. ;)
 
-On big and multiple displays, and when one sentence mixes Japanese and English, it is easy to lose
-track of which input mode you are in. RedMenu colors the menu bar on every display to match the
+On big and multiple displays, and when you blind type text that mixes languages in a single
+sentence (Japanese and English, say), it is easy to lose track of which input mode you are in. The
+little input menu icon is far away and tiny. RedMenu colors the menu bar on every display to match the
 current input source: red for Japanese Hiragana and blue for English, for example. You pick
 the colors.
 
