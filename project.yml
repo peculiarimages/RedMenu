@@ -1,4 +1,4 @@
-name: BananaMenu
+name: RedMenu
 options:
   bundleIdPrefix: center.outside
   deploymentTarget:
@@ -11,15 +11,15 @@ settings:
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
 targets:
-  BananaMenu:
+  RedMenu:
     type: application
     platform: macOS
-    sources: [BananaMenu]
+    sources: [RedMenu]
     info:
-      path: BananaMenu/Info.plist
+      path: RedMenu/Info.plist
       properties:
-        CFBundleName: BananaMenu
-        CFBundleDisplayName: BananaMenu
+        CFBundleName: RedMenu
+        CFBundleDisplayName: RedMenu
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "2"
         LSUIElement: true            # menu bar utility, no Dock icon
@@ -27,25 +27,25 @@ targets:
         NSHumanReadableCopyright: "Copyright (c) 2026 peculiarimages. MIT License."
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: center.outside.BananaMenu
+        PRODUCT_BUNDLE_IDENTIFIER: center.outside.RedMenu
         ENABLE_APP_SANDBOX: NO
         COMBINE_HIDPI_IMAGES: YES
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon   # BananaMenu/Assets.xcassets/AppIcon.appiconset
-  BananaMenuTests:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon   # RedMenu/Assets.xcassets/AppIcon.appiconset
+  RedMenuTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [BananaMenuTests]
+    sources: [RedMenuTests]
     dependencies:
-      - target: BananaMenu
+      - target: RedMenu
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: center.outside.BananaMenuTests
+        PRODUCT_BUNDLE_IDENTIFIER: center.outside.RedMenuTests
 schemes:
-  BananaMenu:
+  RedMenu:
     build:
       targets:
-        BananaMenu: all
-        BananaMenuTests: [test]
+        RedMenu: all
+        RedMenuTests: [test]
     test:
-      targets: [BananaMenuTests]
+      targets: [RedMenuTests]

@@ -19,7 +19,7 @@ enum Hex {
     }
 }
 
-/// The colors BananaMenu starts with before the user picks their own. Every one can be changed in
+/// The colors RedMenu starts with before the user picks their own. Every one can be changed in
 /// Settings; these only make a sensible first impression for common languages.
 enum DefaultColors {
     static let red = "#E5332A"        // Japanese Hiragana

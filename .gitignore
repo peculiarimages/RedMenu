@@ -3,4 +3,4 @@ build/
 DerivedData/
 .DS_Store
 Config/Local.xcconfig
-BananaMenu/Info.plist
+RedMenu/Info.plist

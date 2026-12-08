@@ -83,7 +83,7 @@ private struct SourceRow: View {
 }
 
 extension Notification.Name {
-    static let inputSourceListChanged = Notification.Name("BananaMenuInputSourceListChanged")
+    static let inputSourceListChanged = Notification.Name("RedMenuInputSourceListChanged")
 }
 
 extension NSColor {

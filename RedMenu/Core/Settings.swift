@@ -1,6 +1,6 @@
 import Foundation
 
-/// BananaMenu's preferences, kept in UserDefaults.
+/// RedMenu's preferences, kept in UserDefaults.
 final class Settings: ObservableObject {
     static let shared = Settings()
 

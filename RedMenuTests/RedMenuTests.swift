@@ -1,5 +1,5 @@
 import XCTest
-@testable import BananaMenu
+@testable import RedMenu
 
 final class HexTests: XCTestCase {
     func testParse() {
@@ -75,7 +75,7 @@ final class SettingsTests: XCTestCase {
     private var defaults: UserDefaults!
 
     override func setUp() {
-        defaults = UserDefaults(suiteName: "BananaMenuTests-\(UUID().uuidString)")
+        defaults = UserDefaults(suiteName: "RedMenuTests-\(UUID().uuidString)")
     }
 
     func testDefaultsAndOverrides() {
