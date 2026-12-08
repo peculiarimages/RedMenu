@@ -39,9 +39,35 @@ final class DefaultColorTests: XCTestCase {
                        DefaultColors.blue)
     }
 
-    func testOthersHaveNoTint() {
-        XCTAssertNil(DefaultColors.color(forSourceID: "com.apple.inputmethod.Japanese.Katakana", languages: ["ja"]))
-        XCTAssertNil(DefaultColors.color(forSourceID: "com.apple.keylayout.German", languages: ["de"]))
+    func testJapaneseModes() {
+        XCTAssertEqual(DefaultColors.color(forSourceID: "com.apple.inputmethod.Japanese.Katakana", languages: ["ja"]),
+                       DefaultColors.orange)
+        XCTAssertEqual(DefaultColors.color(forSourceID: "com.apple.inputmethod.Japanese.FullWidthRoman",
+                                           languages: ["ja"]), DefaultColors.lightBlue)
+    }
+
+    func testCommonLanguages() {
+        XCTAssertEqual(DefaultColors.color(forSourceID: "com.apple.keylayout.German", languages: ["de"]), "#6D7B8D")
+        XCTAssertEqual(DefaultColors.color(forSourceID: "com.apple.keylayout.British", languages: ["en-GB"]),
+                       DefaultColors.blue)
+        XCTAssertEqual(DefaultColors.color(forSourceID: "com.apple.inputmethod.Korean.2SetKorean",
+                                           languages: ["ko"]), "#8E44AD")
+        XCTAssertEqual(DefaultColors.color(forLanguage: "zh-Hans"), "#E0A800")
+        XCTAssertEqual(DefaultColors.color(forLanguage: "zh-Hant-TW"), "#A0522D")
+        XCTAssertEqual(DefaultColors.color(forLanguage: "zh-TW"), "#A0522D")
+        XCTAssertEqual(DefaultColors.color(forLanguage: "zh-CN"), "#E0A800")
+    }
+
+    func testDistinctFromJapaneseAndEnglish() {
+        let reserved: Set<String> = [DefaultColors.red, DefaultColors.blue, DefaultColors.orange]
+        for (language, hex) in DefaultColors.byLanguage where !["en", "ja"].contains(language) {
+            XCTAssertFalse(reserved.contains(hex), language)
+            XCTAssertNotNil(Hex.parse(hex), language)
+        }
+    }
+
+    func testUnknownHasNoTint() {
+        XCTAssertNil(DefaultColors.color(forSourceID: "com.example.keylayout.Klingon", languages: ["tlh"]))
     }
 }
 

@@ -20,9 +20,7 @@ the colors.
   a full strip, or nothing; you choose which.
 - Needs no permissions: no Accessibility, no Screen Recording.
 
-Default colors: red for Hiragana (Apple Japanese IM, Google Japanese Input, AquaSKK, macSKK) and
-blue for English keyboard layouts and the Roman/英数 modes of Japanese IMEs. Other sources start
-untinted.
+Default colors: red for Hiragana and orange for Katakana (Apple Japanese IM, Google Japanese Input, AquaSKK, macSKK), blue for English and the Roman/英数 modes of Japanese IMEs, and distinct colors for about 30 other common languages (Chinese, Korean, Spanish, French, German, Russian, Arabic, Hebrew, Hindi, Thai and more). Every color can be changed or turned off in Settings.
 
 ## How it works
 
