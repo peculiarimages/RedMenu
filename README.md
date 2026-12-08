@@ -30,6 +30,8 @@ Default colors: red for Hiragana and orange for Katakana (Apple Japanese IM, Goo
 
 ## How it works
 
+![Switching from English to Hiragana and back: the menu bar turns red, then blue, and a bar of the new color shows below it for 2 seconds](docs/images/how-it-works.gif)
+
 RedMenu listens for macOS's input source change notification (Text Input Sources) and puts a
 borderless, click-through, translucent window over each display's menu bar. macOS has no way to
 recolor the real menu bar, so the tint sits on top of it.
