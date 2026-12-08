@@ -43,9 +43,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let hex = current.flatMap { settings.hex(for: $0) }
         let color = hex.flatMap { NSColor(hex: $0) }
         if settings.enabled, let color {
-            tint.show(color.withAlphaComponent(settings.opacity), mode: settings.hiddenBarMode)
+            tint.show(color.withAlphaComponent(settings.opacity), mode: settings.hiddenBarMode,
+                      placement: settings.placement)
         } else {
-            tint.show(nil, mode: settings.hiddenBarMode)
+            tint.show(nil, mode: settings.hiddenBarMode, placement: settings.placement)
         }
         statusItem.button?.appearsDisabled = !settings.enabled
         statusItem.button?.toolTip = "RedMenu: \(current?.name ?? "unknown input source")"

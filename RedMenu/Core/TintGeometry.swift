@@ -18,6 +18,25 @@ enum HiddenBarMode: String, CaseIterable, Identifiable {
     }
 }
 
+/// Where the tint sits relative to the menu bar.
+enum TintPlacement: String, CaseIterable, Identifiable {
+    /// Over the whole menu bar, menu titles included. Works everywhere.
+    case over
+    /// Just below the menu bar's own layer, so the tint shows only through its transparent
+    /// background and the menu titles stay untinted. Needs a transparent menu bar (recent macOS,
+    /// "Reduce transparency" off).
+    case behind
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .over: return "Over the menu bar"
+        case .behind: return "Behind menu items (experimental)"
+        }
+    }
+}
+
 enum TintGeometry {
     static let thinLineHeight: CGFloat = 4
 

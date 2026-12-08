@@ -10,14 +10,24 @@ final class TintWindow: NSWindow {
         hasShadow = false
         ignoresMouseEvents = true
         isReleasedWhenClosed = false
-        // Above the menu bar and its status items, below dropdown menus (popUpMenu level).
-        level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.statusWindow)) + 1)
+        level = TintWindow.level(for: .over)
         collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
         animationBehavior = .none
         let view = NSView(frame: NSRect(origin: .zero, size: frame.size))
         view.wantsLayer = true
         view.autoresizingMask = [.width, .height]
         contentView = view
+    }
+
+    static func level(for placement: TintPlacement) -> NSWindow.Level {
+        switch placement {
+        case .over:
+            // Above the menu bar and its status items, below dropdown menus (popUpMenu level).
+            return NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.statusWindow)) + 1)
+        case .behind:
+            // Just under the menu bar, still above every normal window.
+            return NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) - 1)
+        }
     }
 
     override var canBecomeKey: Bool { false }
@@ -38,6 +48,7 @@ final class TintController {
     private var windows: [CGDirectDisplayID: TintWindow] = [:]
     private var color: NSColor?
     private var mode: HiddenBarMode = .thinLine
+    private var placement: TintPlacement = .over
     private var fullscreenDisplays: Set<CGDirectDisplayID> = []
     private var timer: Timer?
 
@@ -59,10 +70,11 @@ final class TintController {
     }
 
     /// Shows `color` (already carrying its opacity) on every display, or hides the tint for nil.
-    func show(_ color: NSColor?, mode: HiddenBarMode) {
-        let animated = self.color != nil && color != nil
+    func show(_ color: NSColor?, mode: HiddenBarMode, placement: TintPlacement) {
+        let animated = self.color != nil && color != nil && self.placement == placement
         self.color = color
         self.mode = mode
+        self.placement = placement
         layout(animated: animated)
     }
 
@@ -97,6 +109,8 @@ final class TintController {
                 let window = windows[display] ?? TintWindow(frame: frame)
                 windows[display] = window
                 if window.frame != frame { window.setFrame(frame, display: true) }
+                let level = TintWindow.level(for: placement)
+                if window.level != level { window.level = level }
                 window.setTint(color, animated: animated)
                 window.orderFrontRegardless()
             }

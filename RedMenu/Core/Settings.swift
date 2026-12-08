@@ -14,6 +14,10 @@ final class Settings: ObservableObject {
     @Published var hiddenBarMode: HiddenBarMode {
         didSet { defaults.set(hiddenBarMode.rawValue, forKey: Keys.hiddenBarMode) }
     }
+    /// Whether the tint sits over the menu bar or behind its items.
+    @Published var placement: TintPlacement {
+        didSet { defaults.set(placement.rawValue, forKey: Keys.placement) }
+    }
     /// The user's choices: input source ID -> "#RRGGBB", or "" for no tint.
     /// Sources missing here use `DefaultColors`.
     @Published private(set) var colors: [String: String] {
@@ -25,6 +29,7 @@ final class Settings: ObservableObject {
         static let opacity = "opacity"
         static let hiddenBarMode = "hiddenBarMode"
         static let colors = "colors"
+        static let placement = "placement"
     }
 
     static let defaultOpacity = 0.35
@@ -34,6 +39,7 @@ final class Settings: ObservableObject {
         enabled = defaults.object(forKey: Keys.enabled) as? Bool ?? true
         opacity = defaults.object(forKey: Keys.opacity) as? Double ?? Settings.defaultOpacity
         hiddenBarMode = HiddenBarMode(rawValue: defaults.string(forKey: Keys.hiddenBarMode) ?? "") ?? .thinLine
+        placement = TintPlacement(rawValue: defaults.string(forKey: Keys.placement) ?? "") ?? .over
         colors = defaults.dictionary(forKey: Keys.colors) as? [String: String] ?? [:]
     }
 

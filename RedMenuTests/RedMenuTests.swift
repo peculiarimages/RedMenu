@@ -84,6 +84,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertTrue(settings.enabled)
         XCTAssertEqual(settings.opacity, Settings.defaultOpacity)
         XCTAssertEqual(settings.hiddenBarMode, .thinLine)
+        XCTAssertEqual(settings.placement, .over)
         XCTAssertEqual(settings.hex(for: abc), DefaultColors.blue)
 
         settings.setHex("#00FF00", for: abc)
@@ -91,10 +92,12 @@ final class SettingsTests: XCTestCase {
         settings.setHex(nil, for: abc)
         XCTAssertNil(settings.hex(for: abc))
         settings.hiddenBarMode = .hidden
+        settings.placement = .behind
 
         let reloaded = Settings(defaults: defaults)
         XCTAssertNil(reloaded.hex(for: abc))
         XCTAssertEqual(reloaded.hiddenBarMode, .hidden)
+        XCTAssertEqual(reloaded.placement, .behind)
         reloaded.resetColor(for: abc)
         XCTAssertEqual(reloaded.hex(for: abc), DefaultColors.blue)
     }

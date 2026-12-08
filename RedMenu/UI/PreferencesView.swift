@@ -18,6 +18,9 @@ struct PreferencesView: View {
                         .monospacedDigit()
                         .frame(width: 44, alignment: .trailing)
                 }
+                Picker("Tint", selection: $settings.placement) {
+                    ForEach(TintPlacement.allCases) { Text($0.title).tag($0) }
+                }
                 Picker("When the menu bar is hidden", selection: $settings.hiddenBarMode) {
                     ForEach(HiddenBarMode.allCases) { Text($0.title).tag($0) }
                 }
