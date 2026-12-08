@@ -30,6 +30,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: center.outside.RedMenu
         ENABLE_APP_SANDBOX: NO
         COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon   # RedMenu/Assets.xcassets/AppIcon.appiconset
   RedMenuTests:
     type: bundle.unit-test
     platform: macOS

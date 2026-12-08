@@ -1,3 +1,5 @@
+<img src="docs/images/icon.png" width="128" alt="RedMenu icon">
+
 # RedMenu
 
 **See your input mode at a glance: RedMenu tints the macOS menu bar by input source.**
