@@ -1,0 +1,135 @@
+# Builds RedMenu and publishes a GitHub release whenever main carries a version that has no
+# release yet (the version comes from CFBundleShortVersionString in project.yml).
+# Release notes come from the newest commit message's body, or a default line.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [project.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(sed -n 's/^ *CFBundleShortVersionString: *"\(.*\)".*/\1/p' project.yml | head -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # Releases are signed with a Developer ID and notarized, so macOS opens RedMenu without the
+      # "unidentified developer" warning.
+      # The certificate and the notary key live in the repository's encrypted secrets:
+      #   DEVELOPER_ID_P12          the "Developer ID Application" certificate + key, .p12, base64
+      #   DEVELOPER_ID_P12_PASSWORD its export password
+      #   APPLE_TEAM_ID             the team ID the certificate belongs to
+      #   NOTARY_KEY_P8             an App Store Connect API key (.p8 file contents)
+      #   NOTARY_KEY_ID             that key's ID
+      #   NOTARY_ISSUER_ID          the issuer ID shown above the keys in App Store Connect
+      # Without them the release stops here rather than ship an unsigned build.
+      - name: Check the signing secrets
+        if: steps.version.outputs.skip != 'true'
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.NOTARY_KEY_P8 }}
+          KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          ISSUER: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          missing=""
+          for name in P12 P12_PASSWORD TEAM KEY KEY_ID ISSUER; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Signing secrets missing:$missing (see the comment in release.yml)"; exit 1
+          fi
+
+      - name: Import the Developer ID certificate
+        if: steps.version.outputs.skip != 'true'
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(uuidgen)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$keychain" | grep "Developer ID Application"
+
+      - name: Build (universal, Developer ID, hardened runtime)
+        if: steps.version.outputs.skip != 'true'
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project RedMenu.xcodeproj -scheme RedMenu -configuration Release \
+            -derivedDataPath build ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Developer ID Application" DEVELOPMENT_TEAM="$TEAM" \
+            ENABLE_HARDENED_RUNTIME=YES OTHER_CODE_SIGN_FLAGS="--timestamp --keychain $RUNNER_TEMP/signing.keychain-db" \
+            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO build | tail -20
+          app=build/Build/Products/Release/RedMenu.app
+          codesign --verify --deep --strict "$app"
+          codesign -dv "$app" 2>&1 | grep -q "^TeamIdentifier=$TEAM$"
+          codesign -dv "$app" 2>&1 | grep -q "flags=.*runtime"
+          test "$(defaults read "$PWD/$app/Contents/Info" CFBundleIdentifier)" = center.outside.RedMenu
+          lipo -info "$app/Contents/MacOS/RedMenu"
+          test "$(defaults read "$PWD/$app/Contents/Info" CFBundleShortVersionString)" = "${{ steps.version.outputs.version }}"
+
+      - name: Notarize and staple
+        if: steps.version.outputs.skip != 'true'
+        env:
+          KEY: ${{ secrets.NOTARY_KEY_P8 }}
+          KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          ISSUER: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          app=build/Build/Products/Release/RedMenu.app
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/notary.p8"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/notarize.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" \
+            --key "$RUNNER_TEMP/notary.p8" --key-id "$KEY_ID" --issuer "$ISSUER" --wait --timeout 30m \
+            | tee "$RUNNER_TEMP/notary.log"
+          rm "$RUNNER_TEMP/notary.p8"
+          grep -q "status: Accepted" "$RUNNER_TEMP/notary.log"
+          xcrun stapler staple "$app"
+          spctl --assess --type execute -vv "$app"
+          zip="RedMenu-${{ steps.version.outputs.version }}.zip"
+          ditto -c -k --keepParent "$app" "$zip"
+          shasum -a 256 "$zip" > "$zip.sha256"
+          cat "$zip.sha256"
+
+      - name: Publish the release
+        if: steps.version.outputs.skip != 'true'
+        run: |
+          notes=$(git log -1 --format=%b | sed '/^Co-Authored-By:/d;/^Claude-Session:/d' | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')
+          [ -n "$notes" ] || notes="RedMenu ${{ steps.version.outputs.version }}."
+          zip="RedMenu-${{ steps.version.outputs.version }}.zip"
+          gh release create "v${{ steps.version.outputs.version }}" "$zip" "$zip.sha256" \
+            --target "$GITHUB_SHA" --title "RedMenu ${{ steps.version.outputs.version }}" --notes "$notes"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Remove the signing keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
