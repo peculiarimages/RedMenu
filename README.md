@@ -12,7 +12,7 @@ little input menu icon is far away and tiny. RedMenu colors the menu bar on ever
 current input source: red for Japanese Hiragana and blue for English, for example. You pick
 the colors.
 
-> Version 0.1.0, first preview. Download from [outside.center](https://outside.center/).
+> Version 0.1.1, signed with a Developer ID and notarized by Apple. Download from [outside.center](https://www.outside.center/macos-apps/redmenu/) or [GitHub Releases](https://github.com/peculiarimages/RedMenu/releases/latest).
 
 ## What it does
 
